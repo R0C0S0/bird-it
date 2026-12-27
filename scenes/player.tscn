@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://fppr0vlv0ekq"]
+
+[ext_resource type="Script" uid="uid://dm8weje60f78s" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://b5ieou0ispxx3" path="res://sprites/bird.png" id="2_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvhbo"]
+
+[node name="Player" type="CharacterBody2D" unique_id=714110218]
+motion_mode = 1
+script = ExtResource("1_3vyb7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1485212030]
+position = Vector2(-0.49999976, -0.49999958)
+scale = Vector2(0.32812503, 0.328125)
+texture = ExtResource("2_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=967995752]
+shape = SubResource("RectangleShape2D_wvhbo")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=719927525]
+offset = Vector2(300, 0)
+limit_top = 0
+limit_bottom = 640
