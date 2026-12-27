@@ -1,10 +1,13 @@
 extends CharacterBody2D
-
+@export var jump: AudioStreamPlayer2D
 signal died
 #a signal that we can send to other nodes, or to this node- this lets the main scene know santa has crashed
 
-const SPEED = 250.0
-#how fast santa flies forwards. change me!!
+const START_SPEED = 200.0
+const MAX_SPEED = 550.0
+const ACCELERATION = 5.0
+
+var speed = START_SPEED
 
 const GRAVITY = 1500.0
 #how strongly santa gets pulled down
@@ -25,12 +28,14 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		velocity.y = FLAP_STRENGTH
 		started = true
+		jump.play()
 		#we SET the y velocity here instead of adding to it, so all of the jumps seem the same
 
 	if not started:
 		return
 
-	velocity.x = SPEED
+	speed = minf(speed + ACCELERATION * delta, MAX_SPEED)
+	velocity.x = speed
 	velocity.y += GRAVITY * delta
 	#gravity adds to our downwards speed every single frame
 	move_and_slide()

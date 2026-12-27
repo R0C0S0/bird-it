@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="bird-it"
-run/main_scene="uid://dlfjpqftvs01o"
+run/main_scene="uid://dgh50nxlvb1ff"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]

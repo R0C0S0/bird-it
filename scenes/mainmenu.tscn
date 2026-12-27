@@ -1,5 +1,15 @@
 [gd_scene format=3 uid="uid://dgh50nxlvb1ff"]
 
+[ext_resource type="Script" uid="uid://dd6d24is4082p" path="res://scenes/play_button.gd" id="1_r3g3c"]
+[ext_resource type="PackedScene" uid="uid://dlfjpqftvs01o" path="res://scenes/main_scene.tscn" id="2_3vvtq"]
+[ext_resource type="Script" uid="uid://b8uixitn2dhpg" path="res://scenes/exit_button.gd" id="3_s5g8n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dqkch"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r3g3c"]
+bg_color = Color(0, 0, 0, 1)
+
 [node name="Control" type="Control" unique_id=1418212059]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +17,45 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1225909386]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.81960785)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1472358734]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.5
+offset_top = -33.0
+offset_right = 23.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1946160159]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+theme_override_styles/hover = SubResource("StyleBoxFlat_dqkch")
+text = "PLAY"
+script = ExtResource("1_r3g3c")
+mainscene = ExtResource("2_3vvtq")
+
+[node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=473172613]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+theme_override_styles/hover = SubResource("StyleBoxFlat_r3g3c")
+text = "EXIT"
+script = ExtResource("3_s5g8n")
+
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="VBoxContainer/PlayButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="VBoxContainer/ExitButton" method="_on_pressed"]
